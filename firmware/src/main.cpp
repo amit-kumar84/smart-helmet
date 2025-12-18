@@ -1,30 +1,50 @@
+// src/main.cpp
 #include <Arduino.h>
+#include "config.h"
+#include "sensors/imu_handler.h"
+
+// Temporary OLEDDisplay stub until the dedicated implementation is available.
+class OLEDDisplay {
+public:
+    bool init() {
+        Serial.println("OLEDDisplay initialized (stub).");
+        return true;
+    }
+
+    void showBootScreen() {
+        Serial.println("OLED boot screen (stub).");
+    }
+
+    void update(float gforce) {
+        Serial.print("OLED update (stub) - G-force: ");
+        Serial.println(gforce);
+    }
+};
+
+// Global objects
+IMUHandler imu;
+OLEDDisplay display;
 
 void setup() {
-  Serial.begin(115200);
-  delay(2000);  // Wait for Serial monitor
-  
-  Serial.println("\n=================================");
-  Serial.println("   BOARD INFORMATION");
-  Serial.println("=================================");
-  
-  // Chip Information
-  Serial.printf("Chip Model: %s\n", ESP.getChipModel());
-  Serial.printf("Chip Revision: %d\n", ESP.getChipRevision());
-  Serial.printf("CPU Freq: %d MHz\n", ESP.getCpuFreqMHz());
-  Serial.printf("Flash Size: %d MB\n", ESP.getFlashChipSize() / (1024 * 1024));
-  Serial.printf("PSRAM Size: %d MB\n", ESP.getPsramSize() / (1024 * 1024));
-  
-  Serial.println("=================================");
-  Serial.println("If you see this, board is working!");
-  Serial.println("=================================");
+    Serial.begin(115200);
+    Serial.println("Smart Helmet Booting...");
+    
+    // Initialize components
+    if(!imu.init()) {
+        Serial.println("IMU initialization failed!");
+        while(1);
+    }
+    
+    display.init();
+    display.showBootScreen();
+    
+    Serial.println("System Ready!");
 }
 
 void loop() {
-  digitalWrite(2, HIGH);  // Built-in LED ON
-  delay(500);
-  digitalWrite(2, LOW);   // Built-in LED OFF
-  delay(500);
-  
-  Serial.println("Blink...");
+    // Main loop
+    float gforce = imu.read_gforce();
+    display.update(gforce);
+    
+    delay(100); // 10Hz update rate
 }
