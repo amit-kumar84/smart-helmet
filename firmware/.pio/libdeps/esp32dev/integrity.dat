@@ -1,0 +1,7 @@
+adafruit/Adafruit MPU6050@^2.2.6
+knolleary/PubSubClient@^2.8
+bblanchon/ArduinoJson@^7.4.2
+adafruit/Adafruit Unified Sensor@^1.1.15
+sandeepmistry/LoRa@^0.8.0
+adafruit/Adafruit SSD1306@^2.5.16
+mikalhart/TinyGPSPlus@^1.1.0

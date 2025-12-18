@@ -1,0 +1,20 @@
+
+{
+  "version": 1,
+  "author": "Your Name",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "esp32-devkit-v1", "id": "esp1", "top": 0, "left": 0 },
+    { "type": "mpu6050", "id": "mpu1", "top": 100, "left": 0 },
+    { "type": "ssd1306", "id": "oled1", "top": 200, "left": 0 },
+    { "type": "pushbutton", "id": "btn1", "top": 300, "left": 0 }
+  ],
+  "connections": [
+    ["esp1:SDA", "mpu1:SDA", "green"],
+    ["esp1:SCL", "mpu1:SCL", "green"],
+    ["esp1:21", "oled1:SDA", "blue"],
+    ["esp1:22", "oled1:SCL", "blue"],
+    ["esp1:15", "btn1:1.l", "yellow"],
+    ["btn1:2.l", "GND", "black"]
+  ]
+}
