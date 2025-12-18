@@ -1,20 +1,83 @@
-
 {
   "version": 1,
-  "author": "Your Name",
+  "author": "Amit Kumar",
   "editor": "wokwi",
   "parts": [
-    { "type": "esp32-devkit-v1", "id": "esp1", "top": 0, "left": 0 },
-    { "type": "mpu6050", "id": "mpu1", "top": 100, "left": 0 },
-    { "type": "ssd1306", "id": "oled1", "top": 200, "left": 0 },
-    { "type": "pushbutton", "id": "btn1", "top": 300, "left": 0 }
+    { 
+      "type": "board-esp32-devkit-c-v4", 
+      "id": "esp", 
+      "top": 0, 
+      "left": 0, 
+      "attrs": {} 
+    },
+    { 
+      "type": "wokwi-mpu6050", 
+      "id": "imu1", 
+      "top": 42.22, 
+      "left": -160.88, 
+      "attrs": {} 
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -92.86,
+      "left": -18.97,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -22.6,
+      "left": -144,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -84,
+      "left": 155.4,
+      "attrs": { "volume": "0.5" }
+    },
+    { 
+      "type": "wokwi-led", 
+      "id": "led1", 
+      "top": 54, 
+      "left": 157.4, 
+      "attrs": { "color": "red" } 
+    },
+    {
+      "type": "wokwi-serial-monitor",
+      "id": "serial1",
+      "top": 200,
+      "left": 0
+    }
   ],
   "connections": [
-    ["esp1:SDA", "mpu1:SDA", "green"],
-    ["esp1:SCL", "mpu1:SCL", "green"],
-    ["esp1:21", "oled1:SDA", "blue"],
-    ["esp1:22", "oled1:SCL", "blue"],
-    ["esp1:15", "btn1:1.l", "yellow"],
-    ["btn1:2.l", "GND", "black"]
-  ]
+ 
+    ["esp:D21", "imu1:SDA", "green", []],
+    ["esp:D22", "imu1:SCL", "green", []],
+    ["esp:D21", "oled1:SDA", "blue", []],
+    ["esp:D22", "oled1:SCL", "blue", []],
+    
+    
+    ["esp:D15", "btn1:1.l", "red", []],
+    ["btn1:2.l", "GND", "black", []],
+ 
+    ["esp:D4", "bz1:IN", "orange", []],
+    ["bz1:GND", "GND", "black", []],
+    
+   
+    ["esp:D2", "led1:A", "yellow", []],
+    ["led1:C", "GND", "black", []],
+   
+    ["esp:TX", "$serial1:RX", "", []],
+    ["esp:RX", "$serial1:TX", "", []],
+    
+  
+    ["esp:3V3", "imu1:VCC", "red", []],
+    ["imu1:GND", "GND", "black", []],
+    ["esp:3V3", "oled1:VCC", "red", []],
+    ["oled1:GND", "GND", "black", []]
+  ],
+  "dependencies": {}
 }

@@ -13,7 +13,7 @@
             "request": "launch",
             "name": "PIO Debug",
             "executable": "C:/Users/ASUS/OneDrive/Documents/PlatformIO/Projects/smart-helmet/firmware/.pio/build/esp32dev/firmware.elf",
-            "projectEnvName": "esp32dev",
+            "projectEnvName": "debug",
             "toolchainBinDir": "C:/Users/ASUS/.platformio/packages/toolchain-xtensa-esp32/bin",
             "internalConsoleOptions": "openOnSessionStart",
             "preLaunchTask": {
@@ -26,7 +26,7 @@
             "request": "launch",
             "name": "PIO Debug (skip Pre-Debug)",
             "executable": "C:/Users/ASUS/OneDrive/Documents/PlatformIO/Projects/smart-helmet/firmware/.pio/build/esp32dev/firmware.elf",
-            "projectEnvName": "esp32dev",
+            "projectEnvName": "debug",
             "toolchainBinDir": "C:/Users/ASUS/.platformio/packages/toolchain-xtensa-esp32/bin",
             "internalConsoleOptions": "openOnSessionStart"
         },
@@ -35,7 +35,7 @@
             "request": "launch",
             "name": "PIO Debug (without uploading)",
             "executable": "C:/Users/ASUS/OneDrive/Documents/PlatformIO/Projects/smart-helmet/firmware/.pio/build/esp32dev/firmware.elf",
-            "projectEnvName": "esp32dev",
+            "projectEnvName": "debug",
             "toolchainBinDir": "C:/Users/ASUS/.platformio/packages/toolchain-xtensa-esp32/bin",
             "internalConsoleOptions": "openOnSessionStart",
             "loadMode": "manual"

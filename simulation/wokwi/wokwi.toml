@@ -1,28 +1,31 @@
-
+# Wokwi Simulation Configuration File
 [wokwi]
 version = 1
-firmware = "../.pio/build/esp32dev/firmware.bin"
+diagram = "diagram.json"
+firmware = "../../firmware/.pio/build/esp32dev/firmware.bin"
+elf = "../../firmware/.pio/build/esp32dev/firmware.elf"
 
-[[parts]]
-type = "esp32-devkit-v1"
+# Simulation settings
+[simulation]
+speed = 1.0  # Simulation speed (1.0 = realtime)
+timeout = 0  # 0 = no timeout
 
-[[parts]]
-type = "mpu6050"
-connect = [
-  "esp32:21",  # SDA
-  "esp32:22",  # SCL
-]
+# Virtual peripherals
+[peripherals]
+serial = true
+i2c = true
+spi = true
 
-[[parts]]
-type = "ssd1306"
-connect = [
-  "esp32:21",  # SDA
-  "esp32:22",  # SCL
-]
+# Debug settings
+[debug]
+gdb = false
+log_level = "info"
 
-[[parts]]
-type = "pushbutton"
-connect = [
-  "esp32:15",
-  "GND"
-]
+# Build settings
+[build]
+pre_cmd = "cd ../../firmware && pio run -e esp32dev"
+post_cmd = ""
+
+# Custom serial port settings
+[serial]
+baud_rate = 115200
